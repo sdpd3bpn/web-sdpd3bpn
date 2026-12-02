@@ -1509,96 +1509,115 @@
                     </a>
                 </div>
 
-                <!-- Modern Bento Hub for Blog + 4 Official Social Channels -->
+                <!-- Modern Bento Hub: 1 Card Artikel Blog Terbaru + 4 Kotak Sosmed Ringkas -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal-up">
-                    <!-- Featured Portal & Blog Card -->
-                    <div class="lg:col-span-5 bg-white rounded-[28px] border border-blue-900/10 p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-sm">
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between">
-                                <span class="px-3.5 py-1 rounded-full bg-sky-50 text-patra-blue text-xs font-semibold uppercase tracking-wider">Portal Berita</span>
-                                <span class="w-11 h-11 rounded-2xl bg-blue-50 text-patra-royal flex items-center justify-center text-lg">
-                                    <i class="fas fa-newspaper"></i>
-                                </span>
+                    <!-- Featured Latest Blog Article Card -->
+                    <article id="home-latest-post" class="lg:col-span-7 bg-white rounded-[28px] border border-blue-900/10 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-sky-50 text-patra-blue text-xs font-semibold uppercase tracking-wider">Artikel Terbaru</span>
+                                <span id="lp-cat" class="px-3 py-1 rounded-full bg-canvas border border-black/5 text-ink2 text-xs font-semibold">Kelas IT &amp; Agama</span>
                             </div>
-                            <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">Kabar &amp; Artikel SD Patra Dharma 3</h3>
-                            <p class="text-sm sm:text-base text-ink2 leading-relaxed">
-                                Baca berita kegiatan sekolah, cerita pembelajaran Kurikulum Merdeka, serta pengumuman resmi untuk orang tua dan siswa.
-                            </p>
+                            <span id="lp-date" class="text-xs font-medium text-ink3">22 Nov 2026</span>
                         </div>
-                        <div class="flex flex-wrap gap-3 pt-2">
-                            <a href="https://blog.sdpd3balikpapan.sch.id" target="_blank" rel="noopener noreferrer"
-                               class="btn-pill bg-[#2463A6] hover:bg-[#1B4E85] text-white px-6 py-3 text-sm shadow-md shadow-blue-900/15">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center flex-1">
+                            <a id="lp-img-link" href="https://blog.sdpd3balikpapan.sch.id/artikel/mengenal-kelas-it-islam-terpadu-sd-patra-dharma-3-balikpapan" target="_blank" rel="noopener noreferrer"
+                               class="sm:col-span-5 block rounded-2xl overflow-hidden bg-slate-100 aspect-[16/10] sm:aspect-[4/3] h-full group">
+                                <img id="lp-img" src="assets/KelasIT.jpg" alt="Siswa dan guru Kelas IT Islam Terpadu SD Patra Dharma 3 Balikpapan"
+                                     class="w-full h-full object-cover object-[50%_42%] group-hover:scale-105 transition-transform duration-500">
+                            </a>
+                            <div class="sm:col-span-7 flex flex-col justify-center space-y-2.5">
+                                <h3 id="lp-title" class="font-display text-xl sm:text-2xl font-medium tracking-[-0.02em] text-ink leading-snug line-clamp-2">
+                                    Mengenal Kelas IT (Islam Terpadu) SD Patra Dharma 3 Balikpapan: Cerdas Akademik, Kokoh Akhlak
+                                </h3>
+                                <p id="lp-excerpt" class="text-sm text-ink2 leading-relaxed line-clamp-3">
+                                    Program Kelas Islam Terpadu (IT) memadukan Kurikulum Merdeka dengan pembiasaan ibadah harian, tahfidz Metode Ummi, dan pembentukan karakter mulia.
+                                </p>
+                                <p id="lp-meta" class="text-xs font-medium text-ink3 pt-0.5">
+                                    Tim Humas SD PD 3 &bull; 1 mnt baca
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-black/5">
+                            <a id="lp-link" href="https://blog.sdpd3balikpapan.sch.id/artikel/mengenal-kelas-it-islam-terpadu-sd-patra-dharma-3-balikpapan" target="_blank" rel="noopener noreferrer"
+                               class="btn-pill bg-[#2463A6] hover:bg-[#1B4E85] text-white px-5 py-2.5 text-xs sm:text-sm shadow-md shadow-blue-900/15">
                                 <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
-                                <span>Kunjungi Blog</span>
+                                <span>Baca Selengkapnya</span>
                                 <i class="fas fa-chevron-right text-[10px] btn-chev"></i>
+                            </a>
+                            <a href="https://blog.sdpd3balikpapan.sch.id" target="_blank" rel="noopener noreferrer"
+                               class="btn-pill bg-canvas border border-blue-900/15 hover:border-patra-royal text-ink px-4 py-2.5 text-xs sm:text-sm">
+                                <span>Semua Berita</span>
+                                <i class="fas fa-external-link-alt text-[10px] btn-chev"></i>
                             </a>
                             <a href="https://pmb.sdpd3balikpapan.sch.id" target="_blank" rel="noopener noreferrer"
-                               class="btn-pill bg-canvas border border-blue-900/15 hover:border-patra-royal text-ink px-5 py-3 text-sm">
+                               class="btn-pill bg-canvas border border-blue-900/15 hover:border-patra-royal text-ink px-4 py-2.5 text-xs sm:text-sm">
                                 <span>Portal PMB</span>
-                                <i class="fas fa-chevron-right text-[10px] btn-chev"></i>
                             </a>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- 4 Social Channel Cards -->
-                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- 4 Compact Social Channel Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
                         <a href="https://instagram.com/sdpd3bpn" target="_blank" rel="noopener noreferrer"
-                           class="group bg-white rounded-[26px] border border-blue-900/10 hover:border-pink-300 p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 transition-all duration-300">
+                           class="group bg-white rounded-[22px] border border-blue-900/10 hover:border-pink-300 p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm hover:-translate-y-1 transition-all duration-300">
                             <div class="flex items-center justify-between">
-                                <span class="w-12 h-12 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-xl group-hover:bg-pink-600 group-hover:text-white transition">
+                                <span class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-base group-hover:bg-pink-600 group-hover:text-white transition">
                                     <i class="fab fa-instagram"></i>
                                 </span>
-                                <i class="fas fa-arrow-up-right-from-square text-xs text-ink3 group-hover:text-pink-600 transition"></i>
+                                <i class="fas fa-arrow-up-right-from-square text-[11px] text-ink3 group-hover:text-pink-600 transition"></i>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-pink-600 mb-1">@sdpd3bpn</p>
-                                <h4 class="font-display text-xl font-medium tracking-[-0.02em] text-ink">Instagram</h4>
-                                <p class="text-sm text-ink2 mt-1">Foto &amp; reels kegiatan harian siswa di kelas maupun lapangan.</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-pink-600">@sdpd3bpn</p>
+                                <h4 class="font-display text-base sm:text-lg font-medium tracking-[-0.02em] text-ink mt-0.5">Instagram</h4>
+                                <p class="text-xs text-ink2 mt-0.5 leading-snug line-clamp-2">Foto &amp; reels kegiatan harian siswa.</p>
                             </div>
                         </a>
 
                         <a href="https://youtube.com/@sdpd3bpn" target="_blank" rel="noopener noreferrer"
-                           class="group bg-white rounded-[26px] border border-blue-900/10 hover:border-red-300 p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 transition-all duration-300">
+                           class="group bg-white rounded-[22px] border border-blue-900/10 hover:border-red-300 p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm hover:-translate-y-1 transition-all duration-300">
                             <div class="flex items-center justify-between">
-                                <span class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl group-hover:bg-red-600 group-hover:text-white transition">
+                                <span class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base group-hover:bg-red-600 group-hover:text-white transition">
                                     <i class="fab fa-youtube"></i>
                                 </span>
-                                <i class="fas fa-arrow-up-right-from-square text-xs text-ink3 group-hover:text-red-600 transition"></i>
+                                <i class="fas fa-arrow-up-right-from-square text-[11px] text-ink3 group-hover:text-red-600 transition"></i>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-red-600 mb-1">@sdpd3bpn</p>
-                                <h4 class="font-display text-xl font-medium tracking-[-0.02em] text-ink">YouTube</h4>
-                                <p class="text-sm text-ink2 mt-1">Dokumentasi acara sekolah, pentas seni, dan karya proyek siswa.</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-red-600">@sdpd3bpn</p>
+                                <h4 class="font-display text-base sm:text-lg font-medium tracking-[-0.02em] text-ink mt-0.5">YouTube</h4>
+                                <p class="text-xs text-ink2 mt-0.5 leading-snug line-clamp-2">Dokumentasi acara &amp; karya siswa.</p>
                             </div>
                         </a>
 
                         <a href="https://tiktok.com/@sdpd3bpn" target="_blank" rel="noopener noreferrer"
-                           class="group bg-white rounded-[26px] border border-blue-900/10 hover:border-patra-blue p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 transition-all duration-300">
+                           class="group bg-white rounded-[22px] border border-blue-900/10 hover:border-patra-blue p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm hover:-translate-y-1 transition-all duration-300">
                             <div class="flex items-center justify-between">
-                                <span class="w-12 h-12 rounded-2xl bg-slate-100 text-ink flex items-center justify-center text-xl group-hover:bg-night group-hover:text-white transition">
+                                <span class="w-10 h-10 rounded-xl bg-slate-100 text-ink flex items-center justify-center text-base group-hover:bg-night group-hover:text-white transition">
                                     <i class="fab fa-tiktok"></i>
                                 </span>
-                                <i class="fas fa-arrow-up-right-from-square text-xs text-ink3 group-hover:text-ink transition"></i>
+                                <i class="fas fa-arrow-up-right-from-square text-[11px] text-ink3 group-hover:text-ink transition"></i>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-ink2 mb-1">@sdpd3bpn</p>
-                                <h4 class="font-display text-xl font-medium tracking-[-0.02em] text-ink">TikTok</h4>
-                                <p class="text-sm text-ink2 mt-1">Video pendek keseruan ekstrakurikuler dan momen ceria siswa.</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-ink2">@sdpd3bpn</p>
+                                <h4 class="font-display text-base sm:text-lg font-medium tracking-[-0.02em] text-ink mt-0.5">TikTok</h4>
+                                <p class="text-xs text-ink2 mt-0.5 leading-snug line-clamp-2">Video pendek ekskul &amp; aktivitas ceria.</p>
                             </div>
                         </a>
 
                         <a href="https://facebook.com/sdpd3bpn" target="_blank" rel="noopener noreferrer"
-                           class="group bg-white rounded-[26px] border border-blue-900/10 hover:border-blue-400 p-6 flex flex-col justify-between gap-5 shadow-sm hover:-translate-y-1 transition-all duration-300">
+                           class="group bg-white rounded-[22px] border border-blue-900/10 hover:border-blue-400 p-4 sm:p-5 flex flex-col justify-between gap-3.5 shadow-sm hover:-translate-y-1 transition-all duration-300">
                             <div class="flex items-center justify-between">
-                                <span class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover:bg-blue-600 group-hover:text-white transition">
+                                <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:bg-blue-600 group-hover:text-white transition">
                                     <i class="fab fa-facebook-f"></i>
                                 </span>
-                                <i class="fas fa-arrow-up-right-from-square text-xs text-ink3 group-hover:text-blue-600 transition"></i>
+                                <i class="fas fa-arrow-up-right-from-square text-[11px] text-ink3 group-hover:text-blue-600 transition"></i>
                             </div>
                             <div>
-                                <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">sdpd3bpn</p>
-                                <h4 class="font-display text-xl font-medium tracking-[-0.02em] text-ink">Facebook</h4>
-                                <p class="text-sm text-ink2 mt-1">Informasi resmi dan galeri kegiatan bersama orang tua murid.</p>
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-blue-600">sdpd3bpn</p>
+                                <h4 class="font-display text-base sm:text-lg font-medium tracking-[-0.02em] text-ink mt-0.5">Facebook</h4>
+                                <p class="text-xs text-ink2 mt-0.5 leading-snug line-clamp-2">Info resmi &amp; galeri bersama orang tua.</p>
                             </div>
                         </a>
                     </div>
@@ -3285,9 +3304,37 @@
                     startLiveTick(events);
                 };
 
+                const updateLatestPost = (lp) => {
+                    if (!lp || !lp.title) return;
+                    const imgEl = document.getElementById('lp-img');
+                    const imgLink = document.getElementById('lp-img-link');
+                    const catEl = document.getElementById('lp-cat');
+                    const dateEl = document.getElementById('lp-date');
+                    const titleEl = document.getElementById('lp-title');
+                    const excerptEl = document.getElementById('lp-excerpt');
+                    const metaEl = document.getElementById('lp-meta');
+                    const linkEl = document.getElementById('lp-link');
+                    const targetUrl = isLocal ? lp.url : (lp.public_url || lp.url);
+
+                    if (imgEl && lp.cover_image) {
+                        imgEl.src = lp.cover_image;
+                        imgEl.alt = lp.cover_alt || lp.title;
+                    }
+                    if (imgLink && targetUrl) imgLink.href = targetUrl;
+                    if (catEl && lp.category_name) catEl.textContent = lp.category_name;
+                    if (dateEl && lp.date_label) dateEl.textContent = lp.date_label;
+                    if (titleEl) titleEl.textContent = lp.title;
+                    if (excerptEl && lp.excerpt) excerptEl.textContent = lp.excerpt;
+                    if (metaEl) metaEl.textContent = `${lp.author_name || 'Tim Humas SD PD 3'} • ${lp.read_min || 1} mnt baca`;
+                    if (linkEl && targetUrl) linkEl.href = targetUrl;
+                };
+
                 fetch(apiUrl, { mode: 'cors' })
                     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
-                    .then((data) => renderEvents(data && data.events ? data.events : []))
+                    .then((data) => {
+                        if (data && data.latest_post) updateLatestPost(data.latest_post);
+                        renderEvents(data && data.events ? data.events : []);
+                    })
                     .catch(() => {
                         gridEl.innerHTML = `<div class="col-span-full rounded-2xl bg-canvas border border-black/5 p-6 text-sm text-ink2 text-center">Jadwal kegiatan sekolah terbaru tersedia di <a href="https://blog.sdpd3balikpapan.sch.id/#kalender" target="_blank" rel="noopener noreferrer" class="font-bold text-patra-blue hover:underline">Kalender Blog Sekolah</a>.</div>`;
                     });
