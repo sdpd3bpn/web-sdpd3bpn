@@ -909,31 +909,31 @@
 
     <!-- Floating Alert Kegiatan Terdekat / Sedang Berlangsung -->
     <aside id="site-event-countdown" aria-live="polite"
-           class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-[390px] z-40 rounded-[24px] bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white border border-sky-200/40 shadow-2xl shadow-sky-950/25 p-4">
-        <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-                <div class="w-12 h-12 rounded-2xl bg-white text-patra-blue shadow-sm flex flex-col items-center justify-center shrink-0 mt-0.5 px-1">
-                    <span class="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider leading-none">
-                        <i class="far fa-calendar text-[9px]"></i>
+           class="hidden fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-auto sm:right-6 sm:w-[390px] z-40 rounded-2xl sm:rounded-[24px] bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white border border-sky-200/40 shadow-2xl shadow-sky-950/25 p-2.5 sm:p-4">
+        <div class="flex items-center sm:items-start justify-between gap-2.5 sm:gap-3">
+            <a href="#kalender-sekolah" class="flex items-center sm:items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white text-patra-blue shadow-sm flex flex-col items-center justify-center shrink-0 px-1">
+                    <span class="inline-flex items-center gap-0.5 text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider leading-none">
+                        <i class="far fa-calendar text-[8px] sm:text-[9px]"></i>
                         <span id="site-cd-cal-mon">BLN</span>
                     </span>
-                    <span id="site-cd-cal-day" class="text-lg font-extrabold leading-none mt-1">--</span>
+                    <span id="site-cd-cal-day" class="text-sm sm:text-lg font-extrabold leading-none mt-0.5 sm:mt-1">--</span>
                 </div>
-                <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span id="site-cd-badge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider">Sedang Berlangsung</span>
-                        <span id="site-cd-timer" class="hidden font-mono text-xs font-extrabold text-yellow-200 tabular-nums">--:--:--</span>
+                <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-0.5 sm:mb-1">
+                        <span id="site-cd-badge" class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">Sedang Berlangsung</span>
+                        <span id="site-cd-timer" class="hidden font-mono text-[11px] sm:text-xs font-extrabold text-yellow-200 tabular-nums">--:--:--</span>
                     </div>
-                    <p id="site-cd-title" class="font-display font-bold text-sm text-white leading-snug line-clamp-2"></p>
-                    <p id="site-cd-meta" class="text-[11px] text-sky-50 mt-1 truncate"></p>
+                    <p id="site-cd-title" class="font-display font-bold text-xs sm:text-sm text-white leading-snug truncate sm:whitespace-normal sm:line-clamp-2"></p>
+                    <p id="site-cd-meta" class="text-[11px] text-sky-50 leading-tight truncate"></p>
                 </div>
-            </div>
+            </a>
             <button type="button" id="site-cd-close" aria-label="Tutup pengingat"
-                    class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 text-xs transition">
+                    class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 text-[11px] sm:text-xs transition">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 text-xs">
+        <div class="hidden sm:flex mt-3 pt-2.5 border-t border-white/20 items-center justify-between gap-2 text-xs">
             <a href="#kalender-sekolah" class="font-semibold text-white hover:text-yellow-200 transition">Lihat Kalender Sekolah &rarr;</a>
             <a href="https://blog.sdpd3balikpapan.sch.id/#kalender" target="_blank" rel="noopener noreferrer" class="text-sky-100 hover:text-white transition">Detail Agenda</a>
         </div>
@@ -1652,7 +1652,7 @@
                         </a>
                     </div>
 
-                    <div id="site-calendar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-6">
+                    <div id="site-calendar-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 pt-6">
                         <div class="col-span-full text-sm text-ink3 py-4">Memuat jadwal kegiatan sekolah...</div>
                     </div>
                 </div>
@@ -3292,39 +3292,77 @@
                         return;
                     }
 
-                    gridEl.innerHTML = events.slice(0, 6).map((ev) => {
+                    const ongoingList = events.filter((ev) => ev.is_ongoing);
+                    const upcomingList = events.filter((ev) => !ev.is_ongoing).slice(0, 6);
+                    const orderedEvents = [...ongoingList, ...upcomingList];
+
+                    gridEl.innerHTML = orderedEvents.map((ev) => {
                         const d = new Date(ev.start_iso);
                         const day = pad(d.getDate());
                         const mon = months[d.getMonth()] || 'BLN';
                         const daysLeft = Math.max(1, Math.ceil((ev.start_ms - Date.now()) / 86400000));
                         const isSoon = ev.is_countdown_24h || ev.is_ongoing;
-                        const timeLine = [ev.date_label, ev.time_label, ev.location].filter(Boolean).map(esc).join(' &bull; ');
+                        const metaText = ev.is_ongoing
+                            ? [ev.date_label, ev.time_label, ev.location].filter(Boolean).map(esc).join(' &bull; ')
+                            : [ev.date_label, ev.location].filter(Boolean).map(esc).join(' &bull; ');
                         const addLink = ev.gcal_add_url
-                            ? `<a href="${esc(ev.gcal_add_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-patra-blue hover:text-sky-700 transition">+ Google Calendar</a>`
+                            ? `<a href="${esc(ev.gcal_add_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-auto pt-2 text-[10px] sm:text-[11px] font-semibold text-patra-blue hover:text-sky-700 transition">+ Google Calendar</a>`
                             : '';
+
+                        if (ev.is_ongoing) {
+                            return `
+                                <article class="col-span-full rounded-2xl border border-emerald-300 bg-emerald-50/40 p-3.5 sm:p-5 flex gap-3 sm:gap-4 items-start">
+                                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0">
+                                        <span class="text-[9px] font-extrabold tracking-wider">${mon}</span>
+                                        <span class="text-base sm:text-lg font-extrabold leading-none">${day}</span>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                            <span class="text-[11px] font-bold text-patra-blue">${esc(ev.category)}</span>
+                                            <span data-ev-start="${ev.start_ms}" data-ev-end="${ev.end_ms}"
+                                                  class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                                                Berlangsung
+                                            </span>
+                                        </div>
+                                        <h4 class="font-display font-bold text-sm sm:text-base text-ink leading-snug">${esc(ev.title)}</h4>
+                                        <p class="text-xs text-ink2 mt-1">${metaText}</p>
+                                        ${ev.gcal_add_url ? `<a href="${esc(ev.gcal_add_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-patra-blue hover:text-sky-700 transition">+ Google Calendar</a>` : ''}
+                                    </div>
+                                </article>
+                            `;
+                        }
+
                         return `
-                            <article class="rounded-2xl border ${ev.is_countdown_24h ? 'border-amber-300 bg-amber-50/40' : (ev.is_ongoing ? 'border-emerald-300 bg-emerald-50/40' : 'border-blue-900/10 bg-canvas/70')} p-4 flex gap-3.5 items-start">
-                                <div class="w-12 h-12 rounded-2xl ${ev.is_countdown_24h ? 'bg-amber-500 text-white' : (ev.is_ongoing ? 'bg-emerald-600 text-white' : 'bg-sky-100 text-patra-blue')} flex flex-col items-center justify-center shrink-0">
+                            <article class="rounded-2xl border ${ev.is_countdown_24h ? 'border-amber-300 bg-amber-50/40' : 'border-blue-900/10 bg-canvas/70'} p-3 sm:p-4 flex flex-col sm:flex-row gap-2 sm:gap-3.5 items-stretch sm:items-start">
+                                <div class="flex sm:hidden items-center justify-between gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-lg ${ev.is_countdown_24h ? 'bg-amber-500 text-white' : 'bg-sky-100 text-patra-blue'} text-[10px] font-extrabold tracking-wide shrink-0">${mon} ${day}</span>
+                                    <span data-ev-start="${ev.start_ms}" data-ev-end="${ev.end_ms}"
+                                          class="px-2 py-0.5 rounded-full ${isSoon ? 'bg-amber-100 text-amber-800 font-mono' : 'bg-white text-ink2'} text-[9px] font-bold truncate">
+                                        ${ev.is_countdown_24h ? '--:--:--' : `${daysLeft} hari lagi`}
+                                    </span>
+                                </div>
+                                <div class="hidden sm:flex w-12 h-12 rounded-2xl ${ev.is_countdown_24h ? 'bg-amber-500 text-white' : 'bg-sky-100 text-patra-blue'} flex-col items-center justify-center shrink-0">
                                     <span class="text-[9px] font-extrabold tracking-wider">${mon}</span>
                                     <span class="text-lg font-extrabold leading-none">${day}</span>
                                 </div>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <div class="min-w-0 flex-1 flex flex-col">
+                                    <div class="hidden sm:flex flex-wrap items-center gap-1.5 mb-1">
                                         <span class="text-[11px] font-bold text-patra-blue">${esc(ev.category)}</span>
                                         <span data-ev-start="${ev.start_ms}" data-ev-end="${ev.end_ms}"
                                               class="px-2.5 py-0.5 rounded-full ${isSoon ? 'bg-amber-100 text-amber-800 font-mono' : 'bg-white text-ink2'} text-[10px] font-bold">
-                                            ${ev.is_ongoing ? 'Berlangsung' : (ev.is_countdown_24h ? '--:--:--' : `${daysLeft} hari lagi`)}
+                                            ${ev.is_countdown_24h ? '--:--:--' : `${daysLeft} hari lagi`}
                                         </span>
                                     </div>
-                                    <h4 class="font-display font-bold text-sm text-ink leading-snug">${esc(ev.title)}</h4>
-                                    <p class="text-xs text-ink2 mt-1">${timeLine}</p>
+                                    <span class="sm:hidden text-[10px] font-bold text-patra-blue truncate mb-0.5">${esc(ev.category)}</span>
+                                    <h4 class="font-display font-bold text-xs sm:text-sm text-ink leading-snug line-clamp-2">${esc(ev.title)}</h4>
+                                    <p class="text-[11px] sm:text-xs text-ink2 mt-1 line-clamp-2">${metaText}</p>
                                     ${addLink}
                                 </div>
                             </article>
                         `;
                     }).join('');
 
-                    startLiveTick(events);
+                    startLiveTick(orderedEvents);
                 };
 
                 const renderLatestPosts = (posts) => {
