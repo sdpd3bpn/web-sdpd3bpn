@@ -907,31 +907,35 @@
         </div>
     </header>
 
-    <!-- Floating Live Countdown Alert (< 24 Jam Menuju Kegiatan Sekolah) -->
+    <!-- Floating Alert Kegiatan Terdekat / Sedang Berlangsung -->
     <aside id="site-event-countdown" aria-live="polite"
-           class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-[390px] z-40 rounded-[24px] bg-[#0B1736]/95 backdrop-blur-xl text-white border border-sky-400/25 shadow-2xl p-4">
+           class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-[390px] z-40 rounded-[24px] bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white border border-sky-200/40 shadow-2xl shadow-sky-950/25 p-4">
         <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3 min-w-0">
-                <span class="w-10 h-10 rounded-2xl bg-sky-500/20 border border-sky-400/30 text-yellow-300 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fas fa-clock text-sm"></i>
-                </span>
+                <div class="w-12 h-12 rounded-2xl bg-white text-patra-blue shadow-sm flex flex-col items-center justify-center shrink-0 mt-0.5 px-1">
+                    <span class="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider leading-none">
+                        <i class="far fa-calendar text-[9px]"></i>
+                        <span id="site-cd-cal-mon">BLN</span>
+                    </span>
+                    <span id="site-cd-cal-day" class="text-lg font-extrabold leading-none mt-1">--</span>
+                </div>
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span id="site-cd-badge" class="px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 text-[10px] font-bold uppercase tracking-wider">Mulai &lt; 24 Jam</span>
-                        <span id="site-cd-timer" class="font-mono text-xs font-extrabold text-sky-300 tabular-nums">--:--:--</span>
+                        <span id="site-cd-badge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider">Sedang Berlangsung</span>
+                        <span id="site-cd-timer" class="hidden font-mono text-xs font-extrabold text-yellow-200 tabular-nums">--:--:--</span>
                     </div>
                     <p id="site-cd-title" class="font-display font-bold text-sm text-white leading-snug line-clamp-2"></p>
-                    <p id="site-cd-meta" class="text-[11px] text-slate-300 mt-1 truncate"></p>
+                    <p id="site-cd-meta" class="text-[11px] text-sky-50 mt-1 truncate"></p>
                 </div>
             </div>
             <button type="button" id="site-cd-close" aria-label="Tutup pengingat"
-                    class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white flex items-center justify-center shrink-0 text-xs transition">
+                    class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 text-xs transition">
                 <i class="fas fa-times"></i>
             </button>
         </div>
-        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-            <a href="#kalender-sekolah" class="font-semibold text-sky-300 hover:text-yellow-300 transition">Lihat Kalender Sekolah &rarr;</a>
-            <a href="https://blog.sdpd3balikpapan.sch.id/#kalender" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition">Detail Agenda</a>
+        <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 text-xs">
+            <a href="#kalender-sekolah" class="font-semibold text-white hover:text-yellow-200 transition">Lihat Kalender Sekolah &rarr;</a>
+            <a href="https://blog.sdpd3balikpapan.sch.id/#kalender" target="_blank" rel="noopener noreferrer" class="text-sky-100 hover:text-white transition">Detail Agenda</a>
         </div>
     </aside>
 
@@ -1640,7 +1644,6 @@
                                 <span>Kalender Kegiatan Sekolah</span>
                             </div>
                             <h3 class="font-display text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">Agenda &amp; Jadwal Terdekat</h3>
-                            <p class="text-sm text-ink2 mt-1">Hitung mundur aktif otomatis bila kegiatan dimulai dalam &le; 24 jam (WITA).</p>
                         </div>
                         <a href="https://blog.sdpd3balikpapan.sch.id/#kalender" target="_blank" rel="noopener noreferrer"
                            class="btn-pill bg-canvas border border-blue-900/15 hover:border-patra-royal hover:text-patra-royal text-ink px-5 py-2.5 text-xs sm:text-sm self-start sm:self-auto">
@@ -3211,6 +3214,8 @@
                 const cdTitle = document.getElementById('site-cd-title');
                 const cdMeta = document.getElementById('site-cd-meta');
                 const cdClose = document.getElementById('site-cd-close');
+                const cdCalMon = document.getElementById('site-cd-cal-mon');
+                const cdCalDay = document.getElementById('site-cd-cal-day');
                 if (!gridEl) return;
 
                 const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
@@ -3237,8 +3242,11 @@
                 const startLiveTick = (events) => {
                     const spotlight = events.find((ev) => ev.is_countdown_24h || ev.is_ongoing);
                     if (spotlight && floatEl && floatEl.dataset.dismissed !== '1') {
+                        const sd = new Date(spotlight.start_iso);
+                        if (cdCalMon) cdCalMon.textContent = months[sd.getMonth()] || 'BLN';
+                        if (cdCalDay) cdCalDay.textContent = pad(sd.getDate());
                         cdTitle.textContent = spotlight.title;
-                        cdMeta.textContent = `${spotlight.date_label} • ${spotlight.time_label}${spotlight.location ? ' • ' + spotlight.location : ''}`;
+                        cdMeta.textContent = spotlight.date_label || '';
                         floatEl.classList.remove('hidden');
                     }
 
@@ -3248,10 +3256,12 @@
                             const diff = spotlight.start_ms - now;
                             if (now >= spotlight.start_ms && now <= spotlight.end_ms) {
                                 cdBadge.textContent = 'Sedang Berlangsung';
-                                cdTimer.textContent = 'LIVE';
+                                cdTimer.textContent = '';
+                                cdTimer.classList.add('hidden');
                             } else if (diff > 0 && diff <= 86400000) {
                                 cdBadge.textContent = 'Mulai < 24 Jam';
                                 cdTimer.textContent = fmtClock(diff);
+                                cdTimer.classList.remove('hidden');
                             } else if (now > spotlight.end_ms) {
                                 floatEl.classList.add('hidden');
                             }
