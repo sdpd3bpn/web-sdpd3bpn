@@ -3288,6 +3288,10 @@
                         const mon = months[d.getMonth()] || 'BLN';
                         const daysLeft = Math.max(1, Math.ceil((ev.start_ms - Date.now()) / 86400000));
                         const isSoon = ev.is_countdown_24h || ev.is_ongoing;
+                        const timeLine = [ev.date_label, ev.time_label, ev.location].filter(Boolean).map(esc).join(' &bull; ');
+                        const addLink = ev.gcal_add_url
+                            ? `<a href="${esc(ev.gcal_add_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-patra-blue hover:text-sky-700 transition">+ Google Calendar</a>`
+                            : '';
                         return `
                             <article class="rounded-2xl border ${ev.is_countdown_24h ? 'border-amber-300 bg-amber-50/40' : (ev.is_ongoing ? 'border-emerald-300 bg-emerald-50/40' : 'border-blue-900/10 bg-canvas/70')} p-4 flex gap-3.5 items-start">
                                 <div class="w-12 h-12 rounded-2xl ${ev.is_countdown_24h ? 'bg-amber-500 text-white' : (ev.is_ongoing ? 'bg-emerald-600 text-white' : 'bg-sky-100 text-patra-blue')} flex flex-col items-center justify-center shrink-0">
@@ -3303,7 +3307,8 @@
                                         </span>
                                     </div>
                                     <h4 class="font-display font-bold text-sm text-ink leading-snug">${esc(ev.title)}</h4>
-                                    <p class="text-xs text-ink2 mt-1">${esc(ev.time_label)}${ev.location ? ' &bull; ' + esc(ev.location) : ''}</p>
+                                    <p class="text-xs text-ink2 mt-1">${timeLine}</p>
+                                    ${addLink}
                                 </div>
                             </article>
                         `;
