@@ -2778,12 +2778,20 @@
                 { src: 'assets/semarak17agustus%20(3).jpg', tag: 'Semarak 17 Agustus', title: 'Harmoni Keragaman Budaya', caption: 'Kebersamaan siswa mengenakan ragam pakaian tradisional Indonesia saat Semarak 17 Agustus.', portrait: true }
             ];
 
+            let blogGalleryPhotos = [];
+            let activeGalCat = 'all';
+
             const getPhotosByCat = (cat) => {
-                if (cat === 'prestasi') return [...prestasiSlides];
-                if (cat === 'khotmul') return [...khotmulPhotos];
-                if (cat === 'kegiatan') return [...kegiatanPhotos];
-                return [...prestasiSlides, ...khotmulPhotos, ...kegiatanPhotos];
+                const dynPrestasi = blogGalleryPhotos.filter((p) => p.gal_cat === 'prestasi');
+                const dynKhotmul  = blogGalleryPhotos.filter((p) => p.gal_cat === 'khotmul');
+                const dynKegiatan = blogGalleryPhotos.filter((p) => p.gal_cat === 'kegiatan');
+                if (cat === 'prestasi') return [...dynPrestasi, ...prestasiSlides];
+                if (cat === 'khotmul') return [...dynKhotmul, ...khotmulPhotos];
+                if (cat === 'kegiatan') return [...dynKegiatan, ...kegiatanPhotos];
+                return [...dynPrestasi, ...prestasiSlides, ...dynKhotmul, ...khotmulPhotos, ...dynKegiatan, ...kegiatanPhotos];
             };
+
+            const escGal = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
             const galeriStage = document.getElementById('galeri-stage');
             const galTabs = document.querySelectorAll('.gal-tab');
@@ -2827,12 +2835,22 @@
             };
 
             const buildWallTileHtml = (item, idx) => `
-                <button type="button" class="wall__tile" data-idx="${idx}" aria-label="Lihat foto ${item.title}">
-                    <img src="${item.src}" alt="${item.title}" decoding="sync">
+                <button type="button" class="wall__tile" data-idx="${idx}" aria-label="Lihat foto ${escGal(item.title)}">
+                    <img src="${escGal(item.src)}" alt="${escGal(item.title)}" decoding="sync">
                 </button>
             `;
 
+            const updateGalleryTabCounts = () => {
+                galTabs.forEach((tab) => {
+                    const countEl = tab.querySelector('span');
+                    if (countEl) {
+                        countEl.textContent = String(getPhotosByCat(tab.dataset.gcat).length);
+                    }
+                });
+            };
+
             const renderGaleri = (cat) => {
+                activeGalCat = cat;
                 galTabs.forEach((t) => {
                     const act = t.dataset.gcat === cat;
                     t.className = act
@@ -2868,8 +2886,8 @@
 
                 if (lbThumbsTrack) {
                     lbThumbsTrack.innerHTML = galeriPhotos.map((item, i) => `
-                        <button type="button" class="lb-thumb${i === 0 ? ' is-on' : ''}" data-idx="${i}" aria-label="Pilih foto ${i + 1}: ${item.title}">
-                            <img src="${item.src}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover object-[50%_20%]">
+                        <button type="button" class="lb-thumb${i === 0 ? ' is-on' : ''}" data-idx="${i}" aria-label="Pilih foto ${i + 1}: ${escGal(item.title)}">
+                            <img src="${escGal(item.src)}" alt="${escGal(item.title)}" loading="lazy" class="w-full h-full object-cover object-[50%_20%]">
                         </button>
                     `).join('');
                     lbThumbBtns = [...lbThumbsTrack.querySelectorAll('.lb-thumb')];
@@ -3412,6 +3430,11 @@
                     .then((data) => {
                         const list = data && Array.isArray(data.latest_posts) ? data.latest_posts : (data && data.latest_post ? [data.latest_post] : []);
                         if (list.length > 0) renderLatestPosts(list);
+                        if (data && Array.isArray(data.gallery_photos) && data.gallery_photos.length > 0) {
+                            blogGalleryPhotos = data.gallery_photos;
+                            updateGalleryTabCounts();
+                            renderGaleri(activeGalCat);
+                        }
                         renderEvents(data && data.events ? data.events : []);
                     })
                     .catch(() => {
