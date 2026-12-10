@@ -1851,14 +1851,20 @@
     <!-- 12. Dark Sticky Curtain-Reveal Footer + Tipografi Handwriting Visi Sekolah -->
     <footer class="lg:sticky lg:bottom-0 z-0 bg-night text-slate-300 pt-16 sm:pt-20 pb-8 -mt-6">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-7 pb-12 border-b border-white/10 items-start">
                 <!-- Col 1: Brand & Socials -->
-                <div class="md:col-span-5 space-y-6">
+                <div class="lg:col-span-3 space-y-5">
                     <div class="flex items-center gap-3.5">
-                        <img src="assets/logo%20ypdm.png" alt="Logo SD Patra Dharma 3" class="w-12 h-12 object-contain bg-white rounded-full p-1">
-                        <h3 class="font-display text-xl font-medium tracking-tight text-white">SD Patra Dharma 3 Balikpapan</h3>
+                        <img src="assets/logo%20ypdm.png" alt="Logo SD Patra Dharma 3" class="w-12 h-12 object-contain bg-white rounded-full p-1 shrink-0">
+                        <div>
+                            <h3 class="font-display text-lg font-medium tracking-tight text-white leading-snug">SD Patra Dharma 3 Balikpapan</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">NPSN 30401527 &bull; Akreditasi A</p>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Sekolah Dasar swasta di bawah naungan Yayasan Patra Dharma Mandiri Balikpapan. Mandiri, Unggul, Terpercaya.
+                    </p>
+                    <div class="flex items-center gap-2.5">
                         <a href="https://facebook.com/sdpd3bpn" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
                            class="w-10 h-10 rounded-full border border-white/15 hover:bg-blue-600 hover:border-blue-600 text-white flex items-center justify-center transition">
                             <i class="fab fa-facebook-f text-sm"></i>
@@ -1879,9 +1885,9 @@
                 </div>
 
                 <!-- Col 2: Tautan Cepat -->
-                <div class="md:col-span-3">
+                <div class="lg:col-span-3 lg:pl-6">
                     <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-400 mb-4">Tautan Cepat</p>
-                    <ul class="space-y-2.5 text-sm sm:text-base font-semibold">
+                    <ul class="space-y-2 text-sm font-semibold">
                         <li><a href="#beranda" class="text-white hover:text-sky-400 transition">Beranda</a></li>
                         <li><a href="#tentang" class="text-white hover:text-sky-400 transition">Tentang Sekolah</a></li>
                         <li><a href="#pilar" class="text-white hover:text-sky-400 transition">Empat Pilar</a></li>
@@ -1893,24 +1899,51 @@
                 </div>
 
                 <!-- Col 3: Lokasi Map Card -->
-                <div class="md:col-span-4">
+                <div class="lg:col-span-3">
                     <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-400 mb-4">Lokasi</p>
-                    <div id="footer-map-box" class="w-full h-44 bg-night2 rounded-2xl overflow-hidden border border-white/10 flex flex-col items-center justify-center p-5 text-center gap-3">
+                    <div id="footer-map-box" class="w-full h-44 bg-night2 rounded-2xl overflow-hidden border border-white/10 flex flex-col items-center justify-center p-4 text-center gap-3">
                         <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
                             <i class="fas fa-map-marker-alt text-yellow-300"></i>
                             <span>Jl. Sekolah No.1, Balikpapan Kota</span>
                         </div>
                         <div class="flex flex-wrap items-center justify-center gap-2">
                             <button type="button" id="load-footer-map"
-                                    class="px-4 py-2 rounded-full bg-[#2463A6] hover:bg-[#1B4E85] text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                                    class="px-3.5 py-2 rounded-full bg-[#2463A6] hover:bg-[#1B4E85] text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
                                 <i class="fas fa-map"></i>
                                 <span>Tampilkan Peta</span>
                             </button>
                             <a href="https://maps.google.com/?q=SD+Patra+Dharma+3+Balikpapan" target="_blank" rel="noopener noreferrer"
-                               class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+                               class="px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
                                 <span>Google Maps</span>
                                 <i class="fas fa-external-link-alt text-[10px]"></i>
                             </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 4: Statistik Kunjungan Web -->
+                <div class="lg:col-span-3">
+                    <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-400 mb-4">Kunjungan Web</p>
+                    <div class="w-full min-h-[11rem] bg-night2 rounded-2xl border border-white/10 px-4 py-3.5 flex flex-col justify-between gap-2 text-xs">
+                        <div class="flex items-center justify-between text-slate-300">
+                            <span>Hari Ini</span>
+                            <span id="visit-daily" class="font-mono font-bold text-white tabular-nums">-</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slate-300">
+                            <span>Sepekan</span>
+                            <span id="visit-weekly" class="font-mono font-bold text-white tabular-nums">-</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slate-300">
+                            <span>Sebulan</span>
+                            <span id="visit-monthly" class="font-mono font-bold text-white tabular-nums">-</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slate-300">
+                            <span>Setahun</span>
+                            <span id="visit-yearly" class="font-mono font-bold text-white tabular-nums">-</span>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+                            <span class="font-bold text-sky-300">Total Kunjungan</span>
+                            <span id="visit-total" class="font-mono text-sm font-extrabold text-yellow-300 tabular-nums">-</span>
                         </div>
                     </div>
                 </div>
@@ -3425,7 +3458,33 @@
                     }).join('');
                 };
 
-                fetch(apiUrl, { mode: 'cors' })
+                const renderVisitStats = (vs) => {
+                    if (!vs) return;
+                    const fmtNum = (n) => new Intl.NumberFormat('id-ID').format(Number(n) || 0);
+                    const mapIds = {
+                        'visit-daily': vs.daily,
+                        'visit-weekly': vs.weekly,
+                        'visit-monthly': vs.monthly,
+                        'visit-yearly': vs.yearly,
+                        'visit-total': vs.total,
+                    };
+                    Object.entries(mapIds).forEach(([elId, val]) => {
+                        const el = document.getElementById(elId);
+                        if (el) el.textContent = fmtNum(val);
+                    });
+                };
+
+                let shouldTrackVisit = true;
+                try {
+                    const lastVisit = Number(localStorage.getItem('sdpd3_last_visit_ts') || 0);
+                    if (lastVisit && (Date.now() - lastVisit) < 30 * 60 * 1000) {
+                        shouldTrackVisit = false;
+                    } else {
+                        localStorage.setItem('sdpd3_last_visit_ts', String(Date.now()));
+                    }
+                } catch {}
+
+                fetch(shouldTrackVisit ? `${apiUrl}?track_visit=1` : apiUrl, { mode: 'cors' })
                     .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
                     .then((data) => {
                         const list = data && Array.isArray(data.latest_posts) ? data.latest_posts : (data && data.latest_post ? [data.latest_post] : []);
@@ -3435,6 +3494,7 @@
                             updateGalleryTabCounts();
                             renderGaleri(activeGalCat);
                         }
+                        if (data && data.visit_stats) renderVisitStats(data.visit_stats);
                         renderEvents(data && data.events ? data.events : []);
                     })
                     .catch(() => {
